@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Học Tập - Thực Hiện Pháp Luật</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CSS cho giao diện giấy thi */
+        body {
+            background-color: #e5e7eb; /* Nền xám ngoài giấy */
+        }
+        .paper {
+            font-family: "Times New Roman", Times, serif;
+            background-image: linear-gradient(to right, transparent 95%, #f9f9f9 95%);
+        }
+        input[type="text"].dotted-input {
+            border: none;
+            border-bottom: 2px dotted #000;
+            background: transparent;
+            outline: none;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.125rem;
+            padding: 0 0.5rem;
+        }
+        .correct-answer {
+            background-color: #dcfce7 !important;
+            border: 1px solid #22c55e !important;
+            border-radius: 4px;
+            color: #166534;
+            font-weight: bold;
+        }
+        .wrong-answer {
+            background-color: #fee2e2 !important;
+            border: 1px solid #ef4444 !important;
+            border-radius: 4px;
+            color: #991b1b;
+            text-decoration: line-through;
+        }
+        .tf-correct {
+            background-color: #dcfce7;
+            border: 1px solid #22c55e;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .tf-wrong {
+            background-color: #fee2e2;
+            border: 1px solid #ef4444;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-black antialiased p-2 md:p-8">
+
+    <!-- Container giả lập tờ giấy A4 -->
+    <div class="paper max-w-4xl mx-auto bg-white p-6 md:p-12 shadow-2xl border border-gray-300 relative">
+        
+        <form id="quizForm">
+            <!-- Tên trường -->
+            <div class="mb-4">
+                <p class="font-bold text-lg uppercase inline-block border-b-2 border-black pb-1">TRƯỜNG THPT SƯƠNG NGUYỆT ANH</p>
+            </div>
+
+            <!-- Tiêu đề -->
+            <h1 class="text-2xl md:text-3xl font-bold text-center mb-8 uppercase">PHIẾU HỌC TẬP - BÀI THỰC HIỆN PHÁP LUẬT</h1>
+
+            <!-- Khung Điểm và Nhận xét -->
+            <div class="flex border-2 border-black mb-8 h-32">
+                <div class="w-1/3 border-r-2 border-black p-2 flex flex-col">
+                    <p class="font-bold text-center text-lg uppercase">Điểm</p>
+                    <div class="flex-grow flex items-center justify-center">
+                        <p class="text-4xl font-bold text-red-600" id="scoreDisplay"></p>
+                    </div>
+                </div>
+                <div class="w-2/3 p-2 flex flex-col">
+                    <p class="font-bold text-center text-lg uppercase">Nhận xét</p>
+                    <div class="flex-grow flex items-center justify-center">
+                        <p class="text-xl text-red-600 italic text-center px-4" id="feedbackDisplay"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thông tin học sinh -->
+            <div class="mb-8 text-lg flex flex-col md:flex-row md:items-center gap-4">
+                <div class="flex flex-grow items-end">
+                    <span class="whitespace-nowrap pb-1">Họ và tên học sinh:</span>
+                    <input type="text" class="dotted-input flex-grow ml-2" placeholder="">
+                </div>
+                <div class="flex items-end md:w-1/3">
+                    <span class="whitespace-nowrap pb-1">Lớp:</span>
+                    <input type="text" class="dotted-input flex-grow ml-2" placeholder="">
+                </div>
+            </div>
+
+            <hr class="border-black border-t-2 mb-8">
+
+            <!-- PHẦN I -->
+            <h2 class="text-xl font-bold mb-1 uppercase">PHẦN I: Câu trắc nghiệm nhiều phương án lựa chọn.</h2>
+            <p class="italic mb-6">(Ở mỗi câu, thí sinh chọn một trong bốn phương án)</p>
+
+            <!-- Câu 1 -->
+            <div class="mb-6 text-lg" id="block-q1">
+                <p class="mb-2"><span class="font-bold">Câu 1:</span> Sử dụng pháp luật là việc các cá nhân, tổ chức sử dụng đúng các quyền của mình, làm những gì mà pháp luật</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4">
+                    <label class="cursor-pointer p-1" id="label-q1-A">
+                        <input type="radio" name="q1" value="A" class="mr-2"> A. đã bãi bỏ.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q1-B">
+                        <input type="radio" name="q1" value="B" class="mr-2"> B. chưa cho phép.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q1-C">
+                        <input type="radio" name="q1" value="C" class="mr-2"> C. cho phép làm.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q1-D">
+                        <input type="radio" name="q1" value="D" class="mr-2"> D. tuyệt đối cấm.
+                    </label>
+                </div>
+            </div>
+
+            <!-- Câu 2 -->
+            <div class="mb-6 text-lg" id="block-q2">
+                <p class="mb-2"><span class="font-bold">Câu 2:</span> Quá trình hoạt động có mục đích của các cá nhân, tổ chức nhằm làm cho các qui định của pháp luật được thực hiện trong đời sống và trở thành hành vi hợp pháp của các cá nhân tổ chức là</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4">
+                    <label class="cursor-pointer p-1" id="label-q2-A">
+                        <input type="radio" name="q2" value="A" class="mr-2"> A. phổ biến pháp luật.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q2-B">
+                        <input type="radio" name="q2" value="B" class="mr-2"> B. ban hành pháp luật.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q2-C">
+                        <input type="radio" name="q2" value="C" class="mr-2"> C. sửa đổi luật pháp.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q2-D">
+                        <input type="radio" name="q2" value="D" class="mr-2"> D. thực hiện pháp luật.
+                    </label>
+                </div>
+            </div>
+
+            <!-- Câu 3 -->
+            <div class="mb-6 text-lg" id="block-q3">
+                <p class="mb-2"><span class="font-bold">Câu 3:</span> Việc cá nhân, tổ chức thực hiện đầy đủ những nghĩa vụ, làm những gì mà pháp luật quy định phải làm là</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4">
+                    <label class="cursor-pointer p-1" id="label-q3-A">
+                        <input type="radio" name="q3" value="A" class="mr-2"> A. thi hành pháp luật.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q3-B">
+                        <input type="radio" name="q3" value="B" class="mr-2"> B. tư vấn pháp luật.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q3-C">
+                        <input type="radio" name="q3" value="C" class="mr-2"> C. sử dụng pháp luật.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q3-D">
+                        <input type="radio" name="q3" value="D" class="mr-2"> D. giáo dục pháp luật.
+                    </label>
+                </div>
+            </div>
+
+            <!-- Câu 4 -->
+            <div class="mb-10 text-lg" id="block-q4">
+                <p class="mb-2"><span class="font-bold">Câu 4:</span> Hình thức thực hiện pháp luật nào dưới đây thể hiện rõ nhất đặc điểm tính quyền lực bắt buộc chung của pháp luật?</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-4">
+                    <label class="cursor-pointer p-1" id="label-q4-A">
+                        <input type="radio" name="q4" value="A" class="mr-2"> A. Sử dụng pháp luật.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q4-B">
+                        <input type="radio" name="q4" value="B" class="mr-2"> B. Thi hành pháp luật.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q4-C">
+                        <input type="radio" name="q4" value="C" class="mr-2"> C. Tuân thủ pháp luật.
+                    </label>
+                    <label class="cursor-pointer p-1" id="label-q4-D">
+                        <input type="radio" name="q4" value="D" class="mr-2"> D. Áp dụng pháp luật.
+                    </label>
+                </div>
+            </div>
+
+            <!-- PHẦN II -->
+            <h2 class="text-xl font-bold mb-1 uppercase">PHẦN II. Câu trắc nghiệm đúng sai.</h2>
+            <p class="italic mb-6">(Trong mỗi ý a, b, c, d ở mỗi câu, thí sinh chọn Đúng hoặc Sai)</p>
+
+            <!-- Câu 1 P2 -->
+            <div class="mb-10 text-lg" id="block-tf1">
+                <p class="mb-2 font-bold">Câu 1: Đọc đoạn thông tin sau:</p>
+                <p class="mb-4 text-justify leading-relaxed">
+                    Biết T (15 tuổi) rất cần tiền để nộp viện phí chữa bệnh cho mẹ nên chú M hàng xóm đã nhờ T chuyển gói hàng cho cô Y ở cuối ngõ và hứa trả số tiền công lớn. Trong lần chuyển đầu tiên T bị công an bắt giữ vì gói hàng chú M nhờ chuyển là ma túy. Trong quá trình điều tra, T thành khẩn khai báo, cung cấp đầy đủ thông tin cho cơ quan điều tra và còn giúp cơ quan điều tra phá một vụ án đánh bạc ở khu phố M đang sinh sống. Nhận thấy T còn có khả năng giáo dục, giáo dưỡng, căn cứ vào nguyên tắc xử lí người chưa thành niên phạm tội qui định tại điều 91 bộ luật Hình sự, tòa án đã ra quyết định miễn trách nhiệm hình sự và áp dụng biện pháp giám sát, giáo dục đối với T.
+                </p>
+                
+                <div class="space-y-3 pl-2">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-300 border-dashed pb-2">
+                        <p class="mb-2 md:mb-0 pr-4">a, T vận chuyển ma túy hộ chú M là do vô ý nên không vi phạm pháp luật.</p>
+                        <div class="flex space-x-6 shrink-0" id="group-tf1_a">
+                            <label class="cursor-pointer px-2 py-1" id="label-tf1_a-D"><input type="radio" name="tf1_a" value="D" class="mr-1"> Đúng</label>
+                            <label class="cursor-pointer px-2 py-1" id="label-tf1_a-S"><input type="radio" name="tf1_a" value="S" class="mr-1"> Sai</label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-300 border-dashed pb-2">
+                        <p class="mb-2 md:mb-0 pr-4">b, T đã thi hành pháp luật khi đã thành khẩn khai báo cung cấp đầy đủ thông tin cho cơ quan điều tra về việc chuyển hộ gói hàng cho chú M.</p>
+                        <div class="flex space-x-6 shrink-0" id="group-tf1_b">
+                            <label class="cursor-pointer px-2 py-1" id="label-tf1_b-D"><input type="radio" name="tf1_b" value="D" class="mr-1"> Đúng</label>
+                            <label class="cursor-pointer px-2 py-1" id="label-tf1_b-S"><input type="radio" name="tf1_b" value="S" class="mr-1"> Sai</label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-300 border-dashed pb-2">
+                        <p class="mb-2 md:mb-0 pr-4">c, Tòa án đã áp dụng pháp luật khi căn cứ vào pháp luật và việc giúp phá án của T để ra quyết định miễn trách nhiệm hình sự và kèm theo là biện pháp giáo dục, giáo dưỡng với T.</p>
+                        <div class="flex space-x-6 shrink-0" id="group-tf1_c">
+                            <label class="cursor-pointer px-2 py-1" id="label-tf1_c-D"><input type="radio" name="tf1_c" value="D" class="mr-1"> Đúng</label>
+                            <label class="cursor-pointer px-2 py-1" id="label-tf1_c-S"><input type="radio" name="tf1_c" value="S" class="mr-1"> Sai</label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-300 border-dashed pb-2">
+                        <p class="mb-2 md:mb-0 pr-4">d, Chúng ta không nên chuyển hộ đồ cho người khác khi không biết thực chất đồ đó là gì.</p>
+                        <div class="flex space-x-6 shrink-0" id="group-tf1_d">
+                            <label class="cursor-pointer px-2 py-1" id="label-tf1_d-D"><input type="radio" name="tf1_d" value="D" class="mr-1"> Đúng</label>
+                            <label class="cursor-pointer px-2 py-1" id="label-tf1_d-S"><input type="radio" name="tf1_d" value="S" class="mr-1"> Sai</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu 2 P2 -->
+            <div class="mb-10 text-lg" id="block-tf2">
+                <p class="mb-2 font-bold">Câu 2: Đọc đoạn thông tin sau:</p>
+                <p class="mb-4 text-justify leading-relaxed">
+                    Trong khoảng thời gian từ ngày 19/8/2021 đến ngày 22/9/2021, ông V là quản lý vận chuyển hàng hóa của công ty môi trường A đã bàn bạc thống nhất với ông H, ông S, thông qua một số lái xe của công ty TNHH môi trường xanh D vận chuyển 630.840 kg chất thải từ công ty A và 34.890kg chất thải từ công ty X ở khu công nghiệp Z đem đổ ra môi trường. Dưới sự hướng dẫn của ông H và ông S, các lái xe đã đổ 652.295 kg chất thải rắn công nghiệp thông thường lẫn độc hại nguy hiểm ra lề đường đê phòng hộ, làm ô nhiễm, hủy hoại môi trường. Cơ quan chức năng đã ra quyết định xử phạt hành chính đối với các chủ thể vi phạm.
+                </p>
+                
+                <div class="space-y-3 pl-2">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-300 border-dashed pb-2">
+                        <p class="mb-2 md:mb-0 pr-4">a, Hành vi xả thải bừa bãi gây ô nhiễm môi trường của bất kì cá nhân, tổ chức nào đều vi phạm pháp luật và cần bị xử lý nghiêm, đúng luật.</p>
+                        <div class="flex space-x-6 shrink-0" id="group-tf2_a">
+                            <label class="cursor-pointer px-2 py-1" id="label-tf2_a-D"><input type="radio" name="tf2_a" value="D" class="mr-1"> Đúng</label>
+                            <label class="cursor-pointer px-2 py-1" id="label-tf2_a-S"><input type="radio" name="tf2_a" value="S" class="mr-1"> Sai</label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-300 border-dashed pb-2">
+                        <p class="mb-2 md:mb-0 pr-4">b, Chủ thể đã vi phạm pháp luật trong thông tin trên là chỉ có duy nhất ông V.</p>
+                        <div class="flex space-x-6 shrink-0" id="group-tf2_b">
+                            <label class="cursor-pointer px-2 py-1" id="label-tf2_b-D"><input type="radio" name="tf2_b" value="D" class="mr-1"> Đúng</label>
+                            <label class="cursor-pointer px-2 py-1" id="label-tf2_b-S"><input type="radio" name="tf2_b" value="S" class="mr-1"> Sai</label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-300 border-dashed pb-2">
+                        <p class="mb-2 md:mb-0 pr-4">c, Cả ông V, ông H, ông S và các lái xe đều không tuân thủ pháp luật.</p>
+                        <div class="flex space-x-6 shrink-0" id="group-tf2_c">
+                            <label class="cursor-pointer px-2 py-1" id="label-tf2_c-D"><input type="radio" name="tf2_c" value="D" class="mr-1"> Đúng</label>
+                            <label class="cursor-pointer px-2 py-1" id="label-tf2_c-S"><input type="radio" name="tf2_c" value="S" class="mr-1"> Sai</label>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-300 border-dashed pb-2">
+                        <p class="mb-2 md:mb-0 pr-4">d, Cần có biện pháp kèm theo như yêu cầu các cá nhân, tổ chức liên quan phải phục hồi lại môi trường y nguyên như trước khi chưa bị đổ chất thải.</p>
+                        <div class="flex space-x-6 shrink-0" id="group-tf2_d">
+                            <label class="cursor-pointer px-2 py-1" id="label-tf2_d-D"><input type="radio" name="tf2_d" value="D" class="mr-1"> Đúng</label>
+                            <label class="cursor-pointer px-2 py-1" id="label-tf2_d-S"><input type="radio" name="tf2_d" value="S" class="mr-1"> Sai</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center italic mt-8 mb-8">
+                -------------------------- Hết --------------------------
+            </div>
+
+            <!-- Submit Button (sẽ ẩn khi nộp bài) -->
+            <div class="flex justify-center mt-8 no-print" id="actionButtons">
+                <button type="button" onclick="submitQuiz()" class="bg-black hover:bg-gray-800 text-white font-bold py-3 px-10 border-2 border-black transition text-lg font-sans">
+                    Nộp bài & Chấm điểm
+                </button>
+            </div>
+            
+            <div class="flex justify-center mt-4 hidden no-print" id="resetBtnArea">
+                <button type="button" onclick="resetQuiz()" class="bg-white hover:bg-gray-100 text-black font-bold py-2 px-8 border-2 border-black transition font-sans">
+                    Làm lại bài thi
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        const answerKey = {
+            // Phần 1
+            q1: 'C', q2: 'D', q3: 'A', q4: 'D',
+            // Phần 2 - Câu 1
+            tf1_a: 'S', tf1_b: 'D', tf1_c: 'D', tf1_d: 'D',
+            // Phần 2 - Câu 2
+            tf2_a: 'D', tf2_b: 'S', tf2_c: 'D', tf2_d: 'D'
+        };
+
+        function submitQuiz() {
+            let score = 0;
+            let totalQuestions = Object.keys(answerKey).length;
+            
+            // Khóa các inputs
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.disabled = true;
+            });
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                input.readOnly = true;
+            });
+
+            // Chấm điểm
+            for (const [qName, correctValue] of Object.entries(answerKey)) {
+                const selectedOption = document.querySelector(`input[name="${qName}"]:checked`);
+                
+                if(qName.startsWith('q')) {
+                    // Xóa style cũ
+                    document.querySelectorAll(`input[name="${qName}"]`).forEach(input => {
+                        input.parentElement.classList.remove('correct-answer', 'wrong-answer');
+                    });
+
+                    // Bôi xanh đáp án đúng
+                    document.getElementById(`label-${qName}-${correctValue}`).classList.add('correct-answer');
+
+                    if (selectedOption) {
+                        if (selectedOption.value === correctValue) {
+                            score++;
+                        } else {
+                            // Gạch bỏ đáp án sai
+                            document.getElementById(`label-${qName}-${selectedOption.value}`).classList.add('wrong-answer');
+                        }
+                    }
+                } else {
+                    // Xóa style cũ phần 2
+                    const labels = document.getElementById(`group-${qName}`).querySelectorAll('label');
+                    labels.forEach(label => {
+                        label.classList.remove('tf-correct', 'tf-wrong');
+                    });
+
+                    // Highlight đúng
+                    const correctLabel = document.getElementById(`label-${qName}-${correctValue}`);
+                    correctLabel.classList.add('tf-correct');
+
+                    if (selectedOption) {
+                        if (selectedOption.value === correctValue) {
+                            score++;
+                        } else {
+                            // Highlight sai
+                            const wrongLabel = document.getElementById(`label-${qName}-${selectedOption.value}`);
+                            wrongLabel.classList.add('tf-wrong');
+                        }
+                    }
+                }
+            }
+
+            // Tính điểm hệ số 10 (Làm tròn 1 chữ số thập phân)
+            const finalScore = (score / totalQuestions) * 10;
+            
+            // Ghi điểm lên phách
+            document.getElementById('scoreDisplay').innerText = finalScore.toFixed(1);
+            
+            // Lời phê
+            const feedbackDisplay = document.getElementById('feedbackDisplay');
+            if (finalScore === 10) {
+                feedbackDisplay.innerText = 'Xuất sắc! Em nắm bài rất vững.';
+            } else if (finalScore >= 8) {
+                feedbackDisplay.innerText = 'Khá tốt! Cần chú ý thêm một số lỗi nhỏ.';
+            } else if (finalScore >= 5) {
+                feedbackDisplay.innerText = 'Đạt yêu cầu. Hãy xem lại các câu sai.';
+            } else {
+                feedbackDisplay.innerText = 'Chưa đạt. Yêu cầu ôn tập lại lý thuyết kỹ hơn!';
+            }
+
+            // Ẩn nút nộp, hiện nút làm lại
+            document.getElementById('actionButtons').classList.add('hidden');
+            document.getElementById('resetBtnArea').classList.remove('hidden');
+
+            // Cuộn lên đầu trang để xem điểm
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            // Mở khóa
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.disabled = false;
+                input.checked = false;
+                input.parentElement.classList.remove('correct-answer', 'wrong-answer', 'tf-correct', 'tf-wrong');
+            });
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                input.readOnly = false;
+                // input.value = ""; // Giữ lại tên nếu muốn
+            });
+
+            // Xóa điểm
+            document.getElementById('scoreDisplay').innerText = '';
+            document.getElementById('feedbackDisplay').innerText = '';
+
+            // Đổi nút
+            document.getElementById('actionButtons').classList.remove('hidden');
+            document.getElementById('resetBtnArea').classList.add('hidden');
+            
+            // Cuộn lên đầu
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
